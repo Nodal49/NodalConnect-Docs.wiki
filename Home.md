@@ -1,11 +1,10 @@
 # NodalConnect Documentation
-
-<img width="150" alt="nodalLogo" src="https://github.com/user-attachments/assets/54823f29-9364-40b9-b4b0-74ea68c8056c" />
-
-
-Welcome to the NodalConnect documentation wiki.
-
-Here you will find guides, reference material, and templates for installing, configuring, upgrading, and using NodalConnect.
+<p align="center">
+    <img width="150" alt="nodalLogo" src="https://github.com/user-attachments/assets/54823f29-9364-40b9-b4b0-74ea68c8056c" />
+    <br>
+    Welcome to the NodalConnect documentation wiki.<br>
+    Here you will find guides, reference material, and templates for installing, configuring, upgrading, and using NodalConnect.
+</p>
 
 ## Common Tasks
 
