@@ -4,4 +4,4 @@
 
 ### Installation and Maintenance
 
- - [[Manually Upgrade NodalConnect]]
+ - [[Manual Upgrade Guide]]
