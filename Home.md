@@ -1,12 +1,14 @@
 # NodalConnect Documentation
 
 <p align="center">
-  <img src="../nodalLogo.png"
+  <img src="/nodalLogo.png"
        alt="Nodal49"
        style="display: block; width: 150px; max-width: 100%; height: auto; border: 0 "/>
   <br/>
   <em>Build and Manage custom API endpoints for your Truckmate environment</em>
 </p>
+
+[link](/nodalLogo.png)
 
 Welcome to the NodalConnect documentation wiki.
 
