@@ -1,5 +1,19 @@
-## Welcome to the NodalConnect wiki!
+# NodalConnect Documentation
 
-This will be the home for documents, guides, and templates for NodalConnect.
+Welcome to the NodalConnect documentation wiki.
 
-Doing an [upgrade](../wiki/Manual-Upgrade-Guide)?
+Here you will find guides, reference material, and templates for installing, configuring, upgrading, and using NodalConnect.
+
+## Common Tasks
+
+* [Manually upgrade NodalConnect](Manual-Upgrade-Guide)
+* Review configuration requirements
+* Manage database connections
+* Run and manage executables
+* Troubleshoot common issues
+
+## Getting Help
+
+For assistance with NodalConnect, contact Nodal49 Support by email.
+
+When requesting support, include a description of the issue and any relevant error messages. Do not include passwords, private keys, or other sensitive information.
