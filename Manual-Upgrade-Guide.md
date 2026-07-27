@@ -1,65 +1,120 @@
 # Manually upgrade NodalConnect.
 
-Follow the guide below to manually upgrade NodalConnect.\
-This guide should be used as a reference only, as individual installations may have different requirements.
-Nodal49 is not responsible for damages or losses when attempting to self upgrade.\
-For assistance with an upgrade please contact us via email.
+Follow the guide below to manually upgrade NodalConnect.<br>
+> [!IMPORTANT] 
+> This guide is provided as a general reference only, as individual installations may have different requirements.
+> Nodal49 is not responsible for damages or losses when attempting to self upgrade.\
+> For assistance with an upgrade please contact us via email.
 
-## Stop and uninstall the active service
+## Before You Begin
 
-Using the CMD terminal run the following commands to uninstall the service.
-- Navigate to the installation directory
+Before starting the upgrade:
+
+1. Download the new NodalConnect release package.
+2. Confirm that you have administrator access to the server.
+3. Schedule an appropriate maintenance window.
+4. Ensure that no critical integrations or scheduled processes are actively using NodalConnect.
+
+The following files are especially important:
+
+* `application-local.properties`
+* `nodalConnect.xml`
+* `jdata-meta.db`
+* `nodalConnect.jar`
+
+> [!WARNING]
+> The `jdata-meta.db` file contains NodalConnect configuration data. Do not delete, replace, or move this file unless instructed by Nodal49 Support.
+
+## Stop and Uninstall the Active Service
+
+Open **Command Prompt as Administrator**.
+
+Navigate to the NodalConnect installation directory:
+
+Navigate to the installation directory:
 
 ```bat
 cd {your-installation-directory}
 ```
-- Stop the service
+Stop the service:
 
 ```bat
 nodalconnect stop
 ```
-- Uninstall the service
+Uninstall the service:
 
 ```bat
 nodalconnect uninstall
 ```
-<img width="848" height="222" alt="Screenshot 2026-07-27 075844" src="https://github.com/user-attachments/assets/e0a80e55-c229-4d5e-a035-543774fe085a" />
+
+Uninstalling the service does not delete the files in the installation directory.
+
+<img width="848" height="222" alt="Screenshot of terminal output" src="https://github.com/user-attachments/assets/e0a80e55-c229-4d5e-a035-543774fe085a" />
 
 ## Prepare the installation directory
-Create a new folder to hold the old files temporarily.
+Create an `old` directory inside the NodalConnect installation directory.
 
-Move the old JAR file into old/.
+Move the following files into the `old` directory:
 
-Move any log or archive files that are directly under nodalConnect/ into old/.
+* The existing `nodalConnect.jar` file
+* Any `.log` or `.gz` files located directly in the NodalConnect installation directory
 
-Place the new JAR file in the directory.
+Do not move the following items:
 
-*The directory should look like very similiar to this*
+* `jdata-meta.db`
+* `application-local.properties`
+* `nodalConnect.xml`
+* The `Logs` directory
+* The Java runtime directory
 
-```
+Place the new `nodalConnect.jar` file and the new `application.properties.template` file in the installation directory.
+
+*The directory should look similiar to this*
+
+```text
 nodalConnect/
 ├── jdk-17-jre/
 ├── Logs/
-|   ├── app/
-|   └── service/
+│   ├── app/
+│   └── service/
 ├── old/
-|   ├── nodalConnect.jar *old*
-|   ├── ***.gz
-|   └── ***.log
+│   ├── nodalConnect.jar
+│   ├── *.gz
+│   └── *.log
 ├── application-local.properties
+├── application.properties.template
 ├── jdata-meta.db
 ├── nodalConnect.exe
-├── nodalConnect.jar *new*
+├── nodalConnect.jar
 └── nodalConnect.xml
 ```
 
 ## Format the properties file
 
-**Save a copy of the current application-local.properties file to somewhere safe.**
+> [!IMPORTANT]
+> Save a copy of the existing `application-local.properties` file in a safe location before continuing.
 
-Open the application.properties.template file in a text editor.
-<ins>Do not add any new properties to this new file</ins>, only update the values and un-comment lines where needed.
-Save the template as “application-local.properties” and place it in the installation directory (replacing the old version).
+Open the new `application.properties.template` file in a text editor.
+
+Compare the template with the existing `application-local.properties` file and transfer the required configuration values into the new template.
+
+Only use properties included in the new template unless Nodal49 Support has instructed you to add another property.
+
+For properties that begin with `#`:
+
+* Leave the line commented if the setting is not required.
+* Remove the `#` to enable the setting.
+* Replace the example value with the value used by your installation.
+
+Save the completed template as:
+
+```text
+application-local.properties
+```
+
+Place it in the NodalConnect installation directory, replacing the previous version only after confirming that a backup has been saved.
+
+Example:
 
 ```properties
 ############## Web Server Settings ##############
@@ -99,12 +154,28 @@ springdoc.swagger-ui.tryItOutEnabled=false
 logging.file.path=Logs/app
 logging.level.root=INFO
 ```
-## Verify/Update the nodalConnect.xml
-**Save a copy of the current nodalConnect.xml file to somewhere safe.**
 
-Ensure  "JAVA_HOME" matches the java folder in the installation directory ie.* *jdk-17-jre* *.
+> [!CAUTION]
+> The properties file may contain passwords, certificate information, database credentials, or other sensitive values. Do not email or publicly share the file without removing sensitive information.
 
-Add the ```<logpath>``` property if it is not present.
+## Verify `nodalConnect.xml`
+
+> [!IMPORTANT]
+> Save a copy of the existing `nodalConnect.xml` file in a safe location before making changes.
+
+Open `nodalConnect.xml` in a text editor.
+
+Confirm that the `JAVA_HOME` value matches the Java runtime directory in the NodalConnect installation directory.
+
+For example, when the Java directory is named `jdk-17-jre`, the setting should be:
+
+```xml
+<env name="JAVA_HOME" value="%BASE%\jdk-17-jre" />
+```
+
+Add the `<logpath>` setting if it is not already present.
+
+The completed file should look similar to this:
 
 ```xml
 <service>
@@ -130,34 +201,73 @@ Add the ```<logpath>``` property if it is not present.
  <stoptimeout>30 sec</stoptimeout>
 </service>
 ```
+
+Confirm that the following directory exists:
+
+```text
+Logs/service/
+```
+
 ## Install and restart the service
 
-Using the CMD terminal run the following commands to install the service.
+Open **Command Prompt as Administrator**.
 
-Navigate to the installation directory
+Navigate to the installation directory:
+
 ```bat
 cd {your-installation-directory}
 ```
-Install the service
+Install the service:
+
 ```bat
 nodalconnect install
 ```
-Start the service
+Start the service:
+
 ```bat
 nodalconnect start
 ```
 
-## Verify the update was succesfull
-Once the service has started open the NodalConnect webUI.
-> \[!IMPORTANT] 
-> If you do not have login credentials contact us when the service is up and we can generate them for you.
+Check the service status:
 
-1. Navigate through the UI, confirming executables are still visible.
-2. Test all of the database connections.
-   - <img width="808" height="192" alt="Screenshot 2026-07-27 084510" src="https://github.com/user-attachments/assets/bbe7dd5a-c388-4c30-a354-4f7ea60758aa" />
-   - The first test may take over 1000ms, but subsequent tests will be much faster.
-   - If a test fails, Edit the connection and re-enter the password then try again.
-3. Once all test are succesfull you can delete the old/ directory and it's contents.
+```bat
+nodalConnect status
+```
 
-> \[!NOTE] 
-> If you need assistance please contact me via email.
+The service should report that it is running.
+
+## Verify the Upgrade
+
+Once the service has started open the NodalConnect Web UI.
+
+> [!IMPORTANT] 
+> Contact Nodal49 Support if you do not have login credentials.
+
+Complete the following checks:
+
+1. Sign in to the NodalConnect Web UI.
+2. Confirm that the expected executables are still visible.
+3. Test each configured database connection.
+4. Run a test request against an appropriate executable.
+5. Review the application logs for startup errors.
+
+The first database connection test may take longer while the connection pool initializes. Subsequent tests should normally complete more quickly.
+
+When a database connection test fails:
+
+1. Edit the connection.
+2. Re-enter the database password.
+3. Save the connection.
+4. Run the test again.
+5. Review `Logs/app` if the test continues to fail.
+
+Do not delete the `old` directory until:
+
+* The service starts successfully.
+* Database connections have been tested.
+* At least one appropriate executable has been tested.
+* You have confirmed that a rollback is no longer required.
+
+## Support
+
+For upgrade assistance, contact Nodal49 Support by email.
