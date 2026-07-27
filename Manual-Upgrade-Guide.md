@@ -16,3 +16,6 @@ Uninstall the service
 ```bat
 nodalconnect uninstall
 ```
+<img width="848" height="222" alt="Screenshot 2026-07-27 075844" src="https://github.com/user-attachments/assets/e0a80e55-c229-4d5e-a035-543774fe085a" />
+
+
