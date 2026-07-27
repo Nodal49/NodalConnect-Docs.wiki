@@ -18,4 +18,25 @@ nodalconnect uninstall
 ```
 <img width="848" height="222" alt="Screenshot 2026-07-27 075844" src="https://github.com/user-attachments/assets/e0a80e55-c229-4d5e-a035-543774fe085a" />
 
+## Prepare the installation directory
+Create a new folder to hold the old files temporarily.
 
+Move the old JAR file into old/.
+
+Move any log or archive files that are directly under nodalConnect/ into old/.
+
+```
+nodalConnect/
+├── jdk-17-jre/
+├── Logs/
+|   ├── app/
+|   └── service/
+├── old/
+|   ├── nodalConnect.jar
+|   ├── ***.gz
+|   └── ***.log
+├── application-local.properties
+├── jdata-meta.db
+├── nodalConnect.exe
+└── nodalConnect.xml
+```
