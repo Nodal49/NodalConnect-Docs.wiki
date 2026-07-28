@@ -49,7 +49,7 @@ nodalconnect uninstall
 
 Uninstalling the service does not delete the files in the installation directory.
 
-<img width="848" height="222" alt="Screenshot of terminal output" src="images\Manual-Upgrade\cmd-uninstall.png" />
+<img width="848" height="222" alt="Screenshot of terminal output" src="images/Manual-Upgrade/cmd-uninstall.png" />
 
 ## Prepare the installation directory
 Create an `old` directory inside the NodalConnect installation directory.
