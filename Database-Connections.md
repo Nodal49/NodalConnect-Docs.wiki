@@ -4,7 +4,7 @@ The **Database Connections** page is used to configure the DB2 databases that No
 
 Each executable is assigned to a configured database connection. One connection can also be designated as the default connection.
 
-![NodalConnect Database Connections page](images\database-connections\db-connections-main.png)
+![NodalConnect Database Connections page](images/database-connections/db-connections-main.png)
 
 The connection marked **Default** is used when an executable does not specify another database connection.
 
@@ -14,7 +14,7 @@ The connection marked **Default** is used when an executable does not specify an
 Select **New Connection** in the upper-right corner of the page.<br>
 This will open the `New Connection` window.
 
-![NodalConnect New Connection page](images\database-connections\new-db-connection.png)
+![NodalConnect New Connection page](images/database-connections/new-db-connection.png)
 
 Enter the connection information in the fields. Then test the connection.
 
