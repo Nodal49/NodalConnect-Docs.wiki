@@ -1,6 +1,6 @@
 # NodalConnect Documentation
 <p align="center">
-    <img width="150" alt="nodalLogo" src="images\branding\nodalLogo.png" />
+    <img width="150" alt="nodalLogo" src="images/branding/nodalLogo.png" />
     <br>
     Welcome to the NodalConnect documentation wiki.<br>
     Here you will find guides, reference material, and templates for installing, configuring, upgrading, and using NodalConnect.
